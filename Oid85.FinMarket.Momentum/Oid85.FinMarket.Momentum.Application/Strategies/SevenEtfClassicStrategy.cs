@@ -29,8 +29,8 @@ namespace Oid85.FinMarket.Momentum.Application.Strategies
 
         private void SetSevenEtfWeights()
         {
-            const double MonWeight = 8.0;
-            const double BondWeight = 4.0;
+            const double MonWeight = 1.0;
+            const double BondWeight = 1.0;
             const double ShareWeight = 1.0;
 
             Tickers.ForEach(ticker => PositionData[ticker].Weight = 0.0);
