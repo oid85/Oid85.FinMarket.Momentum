@@ -82,7 +82,7 @@ namespace Oid85.FinMarket.Momentum.Application.Services
 
         public async Task<TerminalResponse> TerminalAsync(TerminalRequest request)
         {
-            var portfolioInfoResult = (await traderFinamApiClient.GetPortfolioInfoAsync(new())).Result;
+            var portfolioInfoResult = (await traderFinamApiClient.GetPortfolioInfoAsync(new() { AccountName = "OLEG_176683RK3DV" })).Result;
             var outboxTaskListResult = (await traderFinamApiClient.GetOutboxTaskListAsync(new())).Result;
 
             double totalSumLife = Convert.ToDouble(portfolioInfoResult.TotalSum);
