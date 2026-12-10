@@ -7,9 +7,8 @@ namespace Oid85.FinMarket.Momentum.Core.Responses
         public int Period { get; set; }
         public List<string> Description { get; set; } = [];
         public List<DiagramSeries> EquitySeries { get; set; } = [];
-        public List<DiagramSeries> ShortEquitySeries { get; set; } = [];
-        public List<DiagramSeries> PriceSeries { get; set; } = [];
-        public List<List<DiagramSeries>> PriceWithStopSeries { get; set; } = [];
+        public List<DiagramSeries> ShortEquitySeries { get; set; } = [];       
+        public List<List<DiagramSeries>> PriceSeries { get; set; } = [];
         public List<CurrentPosition> CurrentPositions { get; set; } = [];
         public List<MomentumMessage> Messages { get; set; } = [];
         public List<TickerStopStatistic> TickerStopStatistics { get; set; } = [];

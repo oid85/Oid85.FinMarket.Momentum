@@ -308,9 +308,7 @@ namespace Oid85.FinMarket.Momentum.Application.Models
             return orderedCurrentPositions;
         }
 
-        public List<DiagramSeries> GetPriceSeries() => DiagramSeriesHelper.GetPriceSeries(PortfolioTickers, CandleData);
-
-        public List<List<DiagramSeries>> GetPriceWithStopSeries() => DiagramSeriesHelper.GetPriceWithStopSeries(PortfolioTickers, CandleData, PositionData);
+        public List<List<DiagramSeries>> GetPriceSeries() => DiagramSeriesHelper.GetPriceSeries(PortfolioTickers, CandleData, PositionData);
 
         public List<TickerStopStatistic> GetTickerStatistics()
         {

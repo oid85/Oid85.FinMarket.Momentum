@@ -88,44 +88,7 @@ namespace Oid85.FinMarket.Momentum.Application.Helpers
             };
         }
 
-        public static List<DiagramSeries> GetPriceSeries(
-            List<string> portfolioTickers, 
-            Dictionary<string, List<Candle>> candleData)
-        {
-            var series = new List<DiagramSeries>();
-
-            var from = DateOnly.FromDateTime(DateTime.Today.AddMonths(-1));
-            var to = DateOnly.FromDateTime(DateTime.Today);
-
-            List<string> tickers = [
-                .. portfolioTickers.Where(x => x != KnownTickers.MON).OrderBy(x => x),
-                .. portfolioTickers.Where(x => x == KnownTickers.MON)
-                ];
-
-            foreach (var ticker in tickers)
-            {
-                var candles = candleData[ticker].Where(x => x.Date >= from && x.Date <= to).ToList();
-
-                series.Add(
-                    new DiagramSeries
-                    {
-                        Name = ticker,
-                        Color = KnownColors.Blue,
-                        ColorFill = KnownColors.LightBlue,
-                        Data = [.. candles
-                        .Select(x =>
-                        new DateValue<double?>
-                        {
-                            Date = x.Date,
-                            Value = x.Close.RoundTo(4)
-                        })]
-                    });
-            }
-
-            return series;
-        }
-
-        public static List<List<DiagramSeries>> GetPriceWithStopSeries(
+        public static List<List<DiagramSeries>> GetPriceSeries(
             List<string> portfolioTickers,
             Dictionary<string, List<Candle>> candleData,
             Dictionary<string, PositionData> positionData)
