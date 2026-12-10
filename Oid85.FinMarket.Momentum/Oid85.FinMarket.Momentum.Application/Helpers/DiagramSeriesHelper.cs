@@ -125,44 +125,6 @@ namespace Oid85.FinMarket.Momentum.Application.Helpers
             return series;
         }
 
-        public static List<DiagramSeries> GetPriceDynamicSeries(
-            List<string> portfolioTickers, 
-            Dictionary<string, List<Candle>> candleData, 
-            int period)
-        {
-            var priceDynamicSeries = new List<DiagramSeries>();
-
-            var from = DateOnly.FromDateTime(DateTime.Today).AddDays(-1 * period);
-            var to = DateOnly.FromDateTime(DateTime.Today);
-
-            foreach (var (ticker, candleList) in candleData.Where(x => x.Key != KnownTickers.MON))
-            {
-                var candlesByDates = candleList.Where(x => x.Date >= from && x.Date <= to).ToList();
-                double firstPrice = candlesByDates.First().Close;
-
-                string color = portfolioTickers.Contains(ticker)
-                    ? KnownColors.Green
-                    : KnownColors.LightBlue;
-
-                priceDynamicSeries.Add(
-                    new DiagramSeries
-                    {
-                        Name = ticker,
-                        Color = color,
-                        ColorFill = color,
-                        Data = [.. candlesByDates
-                        .Select(x =>
-                        new DateValue<double?>
-                        {
-                            Date = x.Date,
-                            Value = (x.Close / firstPrice).RoundTo(4)
-                        })]
-                    });
-            }
-
-            return priceDynamicSeries;
-        }
-
         public static List<List<DiagramSeries>> GetPriceWithStopSeries(
             List<string> portfolioTickers,
             Dictionary<string, List<Candle>> candleData,
@@ -174,8 +136,7 @@ namespace Oid85.FinMarket.Momentum.Application.Helpers
             var to = DateOnly.FromDateTime(DateTime.Today);
 
             List<string> tickers = [
-                .. portfolioTickers.Where(x => x != KnownTickers.MON).OrderBy(x => x),
-                .. portfolioTickers.Where(x => x == KnownTickers.MON)
+                .. portfolioTickers.Where(x => x != KnownTickers.MON).OrderBy(x => x)
                 ];
 
             foreach (var ticker in tickers)

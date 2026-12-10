@@ -4,15 +4,16 @@ namespace Oid85.FinMarket.Momentum.Core.Responses
 {
     public class MonitorResponse
     {
+        public int Period { get; set; }
         public List<string> Description { get; set; } = [];
-        public List<DiagramSeries> BacktestSeries { get; set; } = [];
-        public List<DiagramSeries> ShortBacktestSeries { get; set; } = [];
-        public List<DiagramSeries> PriceDynamicSeries { get; set; } = [];
+        public List<DiagramSeries> EquitySeries { get; set; } = [];
+        public List<DiagramSeries> ShortEquitySeries { get; set; } = [];
         public List<DiagramSeries> PriceSeries { get; set; } = [];
         public List<List<DiagramSeries>> PriceWithStopSeries { get; set; } = [];
         public List<CurrentPosition> CurrentPositions { get; set; } = [];
         public List<MomentumMessage> Messages { get; set; } = [];
-        public List<TickerStatistic> TickerStatistic { get; set; } = [];
+        public List<TickerStopStatistic> TickerStopStatistics { get; set; } = [];
+        public List<TickerDeltaStatistic> TickerDeltaStatistics { get; set; } = [];
         public double Yield { get; set; }
         public double Yield2021 { get; set; }
         public double Yield2022 { get; set; }
