@@ -1,11 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Options;
 using Oid85.FinMarket.Momentum.Application.Interfaces.ApiClients;
 using Oid85.FinMarket.Momentum.Application.Interfaces.Repositories;
 using Oid85.FinMarket.Momentum.Application.Interfaces.Services;
 using Oid85.FinMarket.Momentum.Application.Models;
-using Oid85.FinMarket.Momentum.Common.KnownConstants;
-using Oid85.FinMarket.Momentum.Core.Configuration;
 using Oid85.FinMarket.Momentum.Core.Models;
 using Oid85.FinMarket.Momentum.Core.Requests;
 using Oid85.FinMarket.Momentum.Core.Responses;
@@ -16,32 +13,25 @@ using static Oid85.FinMarket.Momentum.Common.KnownConstants.KnownTickers;
 namespace Oid85.FinMarket.Momentum.Application.Services
 {
     public class MonitorService(
-        IOptions<MomentumSettings> options,
-        IDataService dataService,
-        IParameterRepository parameterRepository,
+        IPortfolioSettingRepository portfolioSettingRepository,
+        IDataService dataService,        
         ITraderFinamApiClient traderFinamApiClient,
         IServiceProvider serviceProvider)
         : IMonitorService
     {
         public async Task<MonitorResponse> MonitorVersionAsync(MonitorRequest request)
         {
-            var momentumSettings = options.Value;
+            var portfolioSettings = await portfolioSettingRepository.GetAsync(request.MomentumVersion);
 
-            var tickers = request.MomentumVersion switch
-            {
-                "LifeClassic" => momentumSettings.DividendShareTickers,
-                "SevenEtfClassic" => momentumSettings.EtfTickers,                
-                "BreakEvenStop" => momentumSettings.DividendShareTickers,
-                "TrailStop" => momentumSettings.DividendShareTickers,
-                "UpdateStop" => momentumSettings.DividendShareTickers,
-                _ => []
-            };
+            var tickers = portfolioSettings!.Tickers;
 
-            var strategy = serviceProvider.GetRequiredKeyedService<Strategy>($"{request.MomentumVersion}Strategy");
+            var strategy = serviceProvider.GetRequiredKeyedService<Strategy>($"{request.MomentumVersion}");
 
-            strategy.InitMonitorParameters();
+            strategy.Period = portfolioSettings.StrategyParams.Period;
+            strategy.CountTopTickers = portfolioSettings.StrategyParams.CountTopTickers;
+            strategy.RebalanceDays = portfolioSettings.StrategyParams.RebalanceDays;            
 
-            strategy.StartMoneySum = momentumSettings.StartMoneySum;         
+            strategy.StartMoneySum = portfolioSettings.MoneySum;         
 
             var from = new DateOnly(2021, 2, 1);
             var to = DateOnly.FromDateTime(DateTime.Today);
@@ -57,14 +47,14 @@ namespace Oid85.FinMarket.Momentum.Application.Services
             strategy.PositionData = tickers.ToDictionary(k => k, v => new PositionData { Ticker = v, Lot = instrumentData[v].Lot ?? 1 });
             strategy.PositionData.TryAdd(MON, new PositionData { Ticker = MON, Lot = 1 });
 
-            strategy.TotalSumLife = Convert.ToDouble(((await parameterRepository.GetParameterValueAsync("TotalSum:Momentum")) ?? "0").Replace(" ", "").Trim());
+            strategy.TotalSumLife = portfolioSettings.MoneySum;
             
             strategy.TradingProcessor = new TradingProcessor
             {
                 CandleData = candleData,
                 InstrumentData = instrumentData,
                 Tickers = tickers,
-                StartMoneySum = momentumSettings.StartMoneySum
+                StartMoneySum = portfolioSettings.MoneySum
             };
 
             strategy.TradingProcessor.Reset();
@@ -76,7 +66,7 @@ namespace Oid85.FinMarket.Momentum.Application.Services
 
         public async Task<EditPortfolioTotalSumResponse> EditPortfolioTotalSumAsync(EditPortfolioTotalSumRequest request)
         {
-            await parameterRepository.SetParameterValueAsync($"TotalSum:Momentum", request.TotalSum.ToString("N0"));
+            await portfolioSettingRepository.EditMoneySumAsync(request.PortfolioName, request.TotalSum);
             return new();
         }
 
@@ -87,7 +77,7 @@ namespace Oid85.FinMarket.Momentum.Application.Services
 
             double totalSumLife = Convert.ToDouble(portfolioInfoResult.TotalSum);
 
-            await EditPortfolioTotalSumAsync(new EditPortfolioTotalSumRequest { TotalSum = totalSumLife });
+            await portfolioSettingRepository.EditMoneySumAsync(request.MomentumVersion, totalSumLife);
 
             var monitorResponse = await MonitorVersionAsync(new MonitorRequest { MomentumVersion = request.MomentumVersion });
 

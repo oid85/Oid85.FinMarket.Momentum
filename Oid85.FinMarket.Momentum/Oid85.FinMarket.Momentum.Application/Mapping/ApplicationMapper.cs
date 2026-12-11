@@ -4,7 +4,6 @@ using Oid85.FinMarket.Momentum.Common.Extensions;
 using Oid85.FinMarket.Momentum.Common.KnownConstants;
 using Oid85.FinMarket.Momentum.Core.Models;
 using Oid85.FinMarket.Momentum.Core.Responses;
-using Skender.Stock.Indicators;
 
 namespace Oid85.FinMarket.Momentum.Application.Mapping;
 

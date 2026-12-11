@@ -43,10 +43,10 @@ namespace Oid85.FinMarket.Momentum.Application.Services
 
             await strategyExecuteResultRepository.DeleteAsync();
 
-            await BacktestByStrategyName(nameof(LifeClassicStrategy));
-            await BacktestByStrategyName(nameof(BreakEvenStopStrategy));
-            await BacktestByStrategyName(nameof(TrailStopStrategy));
-            await BacktestByStrategyName(nameof(UpdateStopStrategy));
+            await BacktestByStrategyName(nameof(LifeShareClassic));
+            await BacktestByStrategyName(nameof(BreakEvenStop));
+            await BacktestByStrategyName(nameof(TrailStop));
+            await BacktestByStrategyName(nameof(UpdateStop));
             
             _tickers.Clear();
             _candleData.Clear();
@@ -57,7 +57,7 @@ namespace Oid85.FinMarket.Momentum.Application.Services
             _candleData.TryAdd(KnownTickers.MON, await dataService.GetMoneyEquivalentCandlesAsync(_from, _to));
             _instrumentData = await dataService.GetInstrumentDataAsync(_tickers);
 
-            await BacktestByStrategyName(nameof(SevenEtfClassicStrategy));
+            await BacktestByStrategyName(nameof(EtfClassic));
 
             return new ();
         }

@@ -2,7 +2,7 @@
 
 namespace Oid85.FinMarket.Momentum.Application.Strategies
 {
-    public class UpdateStopStrategy : Strategy
+    public class UpdateStop : Strategy
     {
         private readonly double DrawdownLimitPercent = 15.0;
 
@@ -18,14 +18,6 @@ namespace Oid85.FinMarket.Momentum.Application.Strategies
                 $"Стоп расчитывается как двойной средний размер тела свечи за {Period} дней",
                 "При срабатывании стопа закрывать позицию и покупать фонд ликвидности"
                 ];
-        }
-
-        public override void InitMonitorParameters()
-        {
-            Period = 10;
-            CountTopTickers = 10;
-            RebalanceDays = [1, 11, 21];
-            UpdateStopDays = [6, 16, 26];
         }
 
         public override void Execute()

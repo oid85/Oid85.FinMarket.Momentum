@@ -2,29 +2,21 @@
 
 namespace Oid85.FinMarket.Momentum.Application.Strategies
 {
-    public class BreakEvenStopStrategy : Strategy
+    public class LifeShareClassic : Strategy
     {
         private readonly double DrawdownLimitPercent = 15.0;
 
         public override List<string> GetDescription()
         {
             return [
-                "Версия BreakEvenStop",
-                "С переводом в безубыток",
+                "Версия Classic",
+                "Классический",
                 $"Период моментума: {Period} дней",
                 $"Количество отбираемых тикеров для моментума: {CountTopTickers} шт.",
                 $"Дни ребалансировки: {string.Join(", ", RebalanceDays).Trim()} каждого месяца",
                 $"Стоп расчитывается как двойной средний размер тела свечи за {Period} дней",
-                $"Если текущая цена отстоит от цены входа больше, чем на двойной средний размер тела свечи за {Period} дней, то стоп переводится в безубыток",
                 "При срабатывании стопа закрывать позицию и покупать фонд ликвидности"
                 ];
-        }
-
-        public override void InitMonitorParameters()
-        {
-            Period = 10;
-            CountTopTickers = 10;
-            RebalanceDays = [1, 11, 21];
         }
 
         public override void Execute()
@@ -44,14 +36,13 @@ namespace Oid85.FinMarket.Momentum.Application.Strategies
                     SetWeights();
                     SetEntryPrices();
                     SetAverageCandleBodies();
-                    SetClassicStops();
+                    SetClassicStops();                    
                     OpenPositionsByWeights();
                     AddRebalanceMessage();
                 }
 
                 else
-                {
-                    MoveStopsToBreakEven();
+                {                    
                     CheckStopsWithClosePosition();
                 }
 

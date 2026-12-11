@@ -1,11 +1,10 @@
-﻿using System.Timers;
-using Oid85.FinMarket.Momentum.Application.Helpers;
+﻿using Oid85.FinMarket.Momentum.Application.Helpers;
 using Oid85.FinMarket.Momentum.Application.Models;
 using static Oid85.FinMarket.Momentum.Common.KnownConstants.KnownTickers;
 
 namespace Oid85.FinMarket.Momentum.Application.Strategies
 {
-    public class SevenEtfClassicStrategy : Strategy
+    public class EtfClassic : Strategy
     {
         private readonly double DrawdownLimitPercent = 15.0;
 
@@ -19,12 +18,6 @@ namespace Oid85.FinMarket.Momentum.Application.Strategies
                 $"Стоп расчитывается как двойной средний размер тела свечи за {Period} дней",
                 "При срабатывании стопа закрывать позицию и покупать фонд ликвидности"
                 ];
-        }
-
-        public override void InitMonitorParameters()
-        {
-            Period = 10;
-            RebalanceDays = [1, 11, 21];
         }
 
         private void SetSevenEtfWeights()

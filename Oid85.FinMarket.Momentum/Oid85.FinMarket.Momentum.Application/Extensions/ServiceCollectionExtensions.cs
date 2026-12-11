@@ -15,10 +15,10 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IMonitorService, MonitorService>();
         services.AddScoped<IBacktestService, BacktestService>();
 
-        services.AddKeyedTransient<Strategy, LifeClassicStrategy>(nameof(LifeClassicStrategy));
-        services.AddKeyedTransient<Strategy, BreakEvenStopStrategy>(nameof(BreakEvenStopStrategy));
-        services.AddKeyedTransient<Strategy, TrailStopStrategy>(nameof(TrailStopStrategy));
-        services.AddKeyedTransient<Strategy, UpdateStopStrategy>(nameof(UpdateStopStrategy));
-        services.AddKeyedTransient<Strategy, SevenEtfClassicStrategy>(nameof(SevenEtfClassicStrategy));
+        services.AddKeyedTransient<Strategy, LifeShareClassic>(nameof(LifeShareClassic));
+        services.AddKeyedTransient<Strategy, BreakEvenStop>(nameof(BreakEvenStop));
+        services.AddKeyedTransient<Strategy, TrailStop>(nameof(TrailStop));
+        services.AddKeyedTransient<Strategy, UpdateStop>(nameof(UpdateStop));
+        services.AddKeyedTransient<Strategy, EtfClassic>(nameof(EtfClassic));
     }
 }

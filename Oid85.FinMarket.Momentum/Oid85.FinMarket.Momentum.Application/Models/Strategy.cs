@@ -84,11 +84,6 @@ namespace Oid85.FinMarket.Momentum.Application.Models
 
         }
 
-        public virtual void InitMonitorParameters()
-        {
-
-        }
-
         public void AddMessage(string ticker, string message, string colorFill) => Messages.Add(new() { Date = CurrentDate, Ticker = ticker, Message = message, ColorFill = colorFill });
 
         public void AddRebalanceMessage()

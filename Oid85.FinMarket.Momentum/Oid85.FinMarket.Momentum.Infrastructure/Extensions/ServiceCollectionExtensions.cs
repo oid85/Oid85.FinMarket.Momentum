@@ -29,6 +29,7 @@ public static class ServiceCollectionExtensions
 
         services.AddScoped<IParameterRepository, ParameterRepository>();
 		services.AddScoped<IStrategyExecuteResultRepository, StrategyExecuteResultRepository>();
+		services.AddScoped<IPortfolioSettingRepository, PortfolioSettingRepository>();
     }
 
     public static void ConfigureStorageApiClient(
