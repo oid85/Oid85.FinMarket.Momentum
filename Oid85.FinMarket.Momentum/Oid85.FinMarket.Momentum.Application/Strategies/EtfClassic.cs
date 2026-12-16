@@ -10,14 +10,17 @@ namespace Oid85.FinMarket.Momentum.Application.Strategies
 
         public override List<string> GetDescription()
         {
+            double unitSize = StartMoneySum / CountTopTickers;
+
             return [
                 "Версия SevenEtfClassic",
                 "Классический для ETF",
                 $"Период моментума: {Period} дней",
                 $"Дни ребалансировки: {string.Join(", ", RebalanceDays).Trim()} каждого месяца",
                 $"Стоп расчитывается как двойной средний размер тела свечи за {Period} дней",
-                "При срабатывании стопа закрывать позицию и покупать фонд ликвидности"
-                ];
+                "При срабатывании стопа закрывать позицию и покупать фонд ликвидности",
+                $"Размер юнита: {unitSize:N2} руб."
+            ];
         }
 
         private void SetSevenEtfWeights()

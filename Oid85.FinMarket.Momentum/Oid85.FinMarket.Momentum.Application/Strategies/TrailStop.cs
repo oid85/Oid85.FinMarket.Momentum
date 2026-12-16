@@ -8,6 +8,8 @@ namespace Oid85.FinMarket.Momentum.Application.Strategies
 
         public override List<string> GetDescription()
         {
+            double unitSize = StartMoneySum / CountTopTickers;
+
             return [
                 "Версия TrailStop",
                 "С трейлинг стопом",
@@ -18,8 +20,9 @@ namespace Oid85.FinMarket.Momentum.Application.Strategies
                 $"Стоп пересчитывается на каждой свече",
                 $"Если текущая цена отстоит от цены стопа больше, чем на двойной средний размер тела свечи за {Period} дней,",
                 $"то новая цена стопа равна текущая цена минус двойной средний размер тела свечи за {Period} дней",
-                "При срабатывании стопа закрывать позицию и покупать фонд ликвидности"
-                ];
+                "При срабатывании стопа закрывать позицию и покупать фонд ликвидности",
+                $"Размер юнита: {unitSize:N2} руб."
+            ];
         }
 
         public override void Execute()

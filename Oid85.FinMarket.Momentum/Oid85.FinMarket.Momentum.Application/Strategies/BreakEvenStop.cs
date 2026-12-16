@@ -8,6 +8,8 @@ namespace Oid85.FinMarket.Momentum.Application.Strategies
 
         public override List<string> GetDescription()
         {
+            double unitSize = StartMoneySum / CountTopTickers;
+
             return [
                 "Версия BreakEvenStop",
                 "С переводом в безубыток",
@@ -16,8 +18,9 @@ namespace Oid85.FinMarket.Momentum.Application.Strategies
                 $"Дни ребалансировки: {string.Join(", ", RebalanceDays).Trim()} каждого месяца",
                 $"Стоп расчитывается как двойной средний размер тела свечи за {Period} дней",
                 $"Если текущая цена отстоит от цены входа больше, чем на двойной средний размер тела свечи за {Period} дней, то стоп переводится в безубыток",
-                "При срабатывании стопа закрывать позицию и покупать фонд ликвидности"
-                ];
+                "При срабатывании стопа закрывать позицию и покупать фонд ликвидности",
+                $"Размер юнита: {unitSize:N2} руб."
+            ];
         }
 
         public override void Execute()
